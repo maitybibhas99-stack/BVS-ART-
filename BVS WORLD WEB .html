@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BVS WORLD WEB</title>
+<style>
+  body {
+    margin:0; padding:0;
+    font-family:Arial,sans-serif;
+    color:#fff;
+    text-align:center;
+    background: linear-gradient(-45deg, #ff69b4, #6a0dad, #000, #ff1493, #1e90ff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+  }
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+
+  .logo {
+    font-size:48px; font-weight:bold; margin-top:5%;
+    letter-spacing: -2px;
+    background: linear-gradient(270deg, #ff69b4, #1e90ff, #32cd32, #ffa500, #ff69b4);
+    background-size: 1000% 1000%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowText 6s ease infinite alternate, logoGlow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+  }
+  @keyframes rainbowText {
+    0% {background-position:0%;}
+    100% {background-position:100%;}
+  }
+  @keyframes logoGlow {
+    from { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493; }
+    to { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4; }
+  }
+
+  .search-box {
+    margin-top:30px; position:relative; width:40%; display:inline-block;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .search-box input[type="text"] {
+    width:100%; padding:10px 40px 10px 15px;
+    border:none; border-radius:24px; outline:none; font-size:16px;
+    background:rgba(255,255,255,0.1); color:#fff;
+    box-shadow:0 0 10px #ff69b4;
+    transition: box-shadow 0.3s;
+  }
+  .search-box input[type="text"]:focus {
+    box-shadow:0 0 25px #ff1493;
+  }
+  .search-box:focus-within {
+    transform: scale(1.05);
+  }
+  .search-box input[type="text"]::placeholder {
+    color:#ffc0cb;
+  }
+  .search-icon {
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    font-size:18px; color:#fff; cursor:pointer;
+    text-shadow:0 0 5px #ff69b4;
+    transition: text-shadow 0.3s;
+  }
+  .search-icon:hover {
+    text-shadow:0 0 15px #ff1493;
+  }
+
+  .buttons { margin-top:20px; }
+  .buttons button {
+    padding:8px 16px; margin:5px; font-size:14px;
+    background:#ff69b4; border:none; border-radius:4px; cursor:pointer;
+    color:#fff; box-shadow:0 0 10px #ff69b4;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+  .buttons button:hover {
+    box-shadow:0 0 20px #ff1493; transform:scale(1.05);
+  }
+
+  .suggestions {
+    margin-top:30px; font-size:14px;
+  }
+  .suggestions span {
+    display:inline-block; background:rgba(255,255,255,0.1); margin:4px; padding:6px 10px;
+    border-radius:20px; cursor:pointer; box-shadow:0 0 5px #ff69b4;
+    transition:box-shadow 0.3s, transform 0.2s;
+  }
+  .suggestions span:hover {
+    box-shadow:0 0 20px #ff1493; transform:scale(1.1);
+  }
+
+  .news-section {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:20px;
+    margin:40px auto;
+    width:90%;
+  }
+  .news-card {
+    background:rgba(255,255,255,0.1);
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 0 10px #ff69b4;
+    transition:transform 0.3s, box-shadow 0.3s;
+    text-align:left;
+  }
+  .news-card:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 20px #ff1493;
+  }
+  .news-card h4 {
+    margin:0 0 8px; color:#ffc0cb;
+  }
+  .news-card p {
+    font-size:13px; color:#ddd;
+    margin:0;
+  }
+
+  footer { margin-top:50px; font-size:12px; color:#ccc;}
+</style>
+</head>
+<body>
+
+<div class="logo">BVS WORLD WEB</div>
+
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="Search with Bibhas">
+  <span class="search-icon" onclick="search()">🔍</span>
+</div>
+
+<div class="buttons">
+  <button onclick="search()">Search</button>
+  <button onclick="lucky()">I'm Feeling Lucky</button>
+</div>
+
+<div class="suggestions">
+  <span onclick="quickSearch('youtube')">youtube</span>
+  <span onclick="quickSearch('facebook')">facebook</span>
+  <span onclick="quickSearch('instagram')">instagram</span>
+  <span onclick="quickSearch('jio.com')">jio.com</span>
+  <span onclick="quickSearch('amazon')">amazon</span>
+  <span onclick="quickSearch('flipkart')">flipkart</span>
+  <span onclick="quickSearch('twitter')">twitter</span>
+  <span onclick="quickSearch('linkedin')">linkedin</span>
+  <span onclick="quickSearch('whatsapp')">whatsapp</span>
+</div>
+
+<div class="news-section">
+  <div class="news-card">
+    <h4>New Electric Car Launched</h4>
+    <p>Company X unveils electric SUV with 500km range and smart features.</p>
+  </div>
+  <div class="news-card">
+    <h4>Tech Giant Announces AI Tool</h4>
+    <p>Brand Y introduces new AI tool to help businesses automate tasks.</p>
+  </div>
+  <div class="news-card">
+    <h4>Big Sale Coming Soon</h4>
+    <p>Get ready for the biggest shopping festival of the year with huge discounts.</p>
+  </div>
+  <div class="news-card">
+    <h4>Stock Market Update</h4>
+    <p>Markets close higher led by gains in tech and auto sectors.</p>
+  </div>
+  <div class="news-card">
+    <h4>Health: Tips for Summer</h4>
+    <p>Doctors advise staying hydrated and avoiding direct sun exposure.</p>
+  </div>
+  <div class="news-card">
+    <h4>Sports: Team Wins Trophy</h4>
+    <p>Team Z claims championship title after thrilling final match.</p>
+  </div>
+  <div class="news-card">
+    <h4>New Smartphone Release</h4>
+    <p>Brand A launches flagship phone with advanced camera and display.</p>
+  </div>
+  <div class="news-card">
+    <h4>Travel Update</h4>
+    <p>Popular destinations see tourist surge amid holiday season.</p>
+  </div>
+</div>
+
+<footer>
+  © 2025 BVS WORLD WEB Clone for educational use
+</footer>
+
+<script>
+function search() {
+  var query = document.getElementById('searchInput').value.toLowerCase().trim();
+  if(query == "youtube") {
+    window.location.href = "https://www.youtube.com";
+  } else if(query == "facebook") {
+    window.location.href = "https://www.facebook.com";
+  } else if(query == "instagram") {
+    window.location.href = "https://www.instagram.com";
+  } else if(query == "jio.com" || query == "jio") {
+    window.location.href = "https://www.jio.com";
+  } else if(query == "amazon") {
+    window.location.href = "https://www.amazon.in";
+  } else if(query == "flipkart") {
+    window.location.href = "https://www.flipkart.com";
+  } else if(query == "twitter") {
+    window.location.href = "https://www.twitter.com";
+  } else if(query == "linkedin") {
+    window.location.href = "https://www.linkedin.com";
+  } else if(query == "whatsapp") {
+    window.location.href = "https://web.whatsapp.com";
+  } else {
+    var randomSites = ["https://example.com","https://www.wikipedia.org","https://archive.org"];
+    var random = randomSites[Math.floor(Math.random() * randomSites.length)];
+    window.location.href = random;
+  }
+}
+function lucky() {
+  window.location.href = "https://example.com";
+}
+function quickSearch(text){
+  document.getElementById('searchInput').value = text;
+  search();
+}
+document.getElementById('searchInput').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ search(); }
+});
+</script>
+
+</body>
+</html>
